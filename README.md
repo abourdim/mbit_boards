@@ -13,6 +13,13 @@ Simple project boards for the BBC micro:bit V2, the micro:bit version of the ric
 
 Use a protected 1S cell (the TP4056 has no protection). Do not power the micro:bit from its own USB and the battery at the same time.
 
+## IP5306 versions (58-64)
+
+Boards 58-64 are copies of 01 and 03-08 with the TP4056 replaced by an IP5306_I2C (LCSC C488349, SOIC-8 EP, I2C 0x75 on the same bus):
+- USB-C VBUS -> VIN (10uF); 1S cell on BAT (10uF); 1uH FNR5040S from SW to BAT; VOUT = 5 V (2 x 22uF) -> ON/OFF switch -> VCC (5 V) -> AP2112K-3.3.
+- The switch is after VOUT, so the cell still charges when the board is off. KEY button (PTS810) to GND turns the boost on / off.
+- Firmware: write reg 0x00 bit 1 = 1 (KEY/boost keep-on) at start-up, or the IP5306 turns the 5 V off at light load.
+
 ## Boards
 
 | Board | What it does | ERC | DRC | Unconnected | Parity | Size (mm) |
@@ -74,8 +81,15 @@ Use a protected 1S cell (the TP4056 has no protection). Do not power the micro:b
 | [55_mbit_solar](55_mbit_solar/v1) | Solar: 6 V panel terminal -> INA219 (0x40, panel current + voltage) -> CN3791 MPPT charger module -> the 1S cell (in parallel with the USB-C TP4056: both stop at 4.2 V). | 0 | 0 | 0 | 0 | 72 x 88 |
 | [56_mbit_rtc](56_mbit_rtc/v1) | RTC: DS3231SN (0x68) on the I2C bus with a CR2032 backup cell, INT/SQW on P00 (10k pull-up) for alarms. Unused pins 5-12 to GND as the datasheet asks. | 0 | 0 | 0 | 0 | 72 x 105 |
 | [57_mbit_display](57_mbit_display/v1) | Display: 1.3in SH1106 128x64 I2C OLED (0x3C) as the main display. The debug OLED socket stays separate: set one of them to 0x3D. | 0 | 0 | 0 | 0 | 72 x 75 |
+| [58_mbit_keys_i2c](58_mbit_keys_i2c/v1) | Keys: 4 push buttons on XL9535 P00-P03 (10k pull-ups, pressed = 0). Power: IP5306_I2C (0x75) charges the 1S cell from USB-C and boosts it to 5 V (VCC, after the ON/OFF switch, so it still charges when off); KEY button = boost on/off. Firmware: write reg 0x00 bit 1 = 1 to keep the 5 V boost on at light load. | 0 | 0 | 0 | 0 | 72 x 84 |
+| [59_mbit_motor_i2c](59_mbit_motor_i2c/v1) | Motors: PCA9685 (0x40) gives 4 PWM to 2 x L9110S (speed + direction), motors on VCC (5 V boost). Power: IP5306_I2C (0x75) charges the 1S cell from USB-C and boosts it to 5 V (VCC, after the ON/OFF switch, so it still charges when off); KEY button = boost on/off. Firmware: write reg 0x00 bit 1 = 1 to keep the 5 V boost on at light load. | 0 | 0 | 0 | 0 | 72 x 88 |
+| [60_mbit_servo_i2c](60_mbit_servo_i2c/v1) | Servos: 4 servo headers on PCA9685 (0x40) channels 0-3, servo power = VCC (5 V boost), 470uF. Power: IP5306_I2C (0x75) charges the 1S cell from USB-C and boosts it to 5 V (VCC, after the ON/OFF switch, so it still charges when off); KEY button = boost on/off. Firmware: write reg 0x00 bit 1 = 1 to keep the 5 V boost on at light load. | 0 | 0 | 0 | 0 | 72 x 85 |
+| [61_mbit_sonar_i2c](61_mbit_sonar_i2c/v1) | Servo + sonar: HC-SR04P / RCWL-1601 (3.3 V sonar) TRIG on P00, ECHO on P0 (pulse timing). Servo on PCA9685 channel 0. Power: IP5306_I2C (0x75) charges the 1S cell from USB-C and boosts it to 5 V (VCC, after the ON/OFF switch, so it still charges when off); KEY button = boost on/off. Firmware: write reg 0x00 bit 1 = 1 to keep the 5 V boost on at light load. | 0 | 0 | 0 | 0 | 72 x 90 |
+| [62_mbit_eyes_i2c](62_mbit_eyes_i2c/v1) | OLED eyes: 2 x 0.96in OLED on the I2C bus. Set the right eye to 0x3D (address jumper on the module), the left stays 0x3C. Power: IP5306_I2C (0x75) charges the 1S cell from USB-C and boosts it to 5 V (VCC, after the ON/OFF switch, so it still charges when off); KEY button = boost on/off. Firmware: write reg 0x00 bit 1 = 1 to keep the 5 V boost on at light load. | 0 | 0 | 0 | 0 | 72 x 81 |
+| [63_mbit_vlx_i2c](63_mbit_vlx_i2c/v1) | VL53L0X: laser distance (0x29) on the I2C bus, XSHUT on P00, GPIO1 on P01. Power: IP5306_I2C (0x75) charges the 1S cell from USB-C and boosts it to 5 V (VCC, after the ON/OFF switch, so it still charges when off); KEY button = boost on/off. Firmware: write reg 0x00 bit 1 = 1 to keep the 5 V boost on at light load. | 0 | 0 | 0 | 0 | 72 x 81 |
+| [64_mbit_pot_i2c](64_mbit_pot_i2c/v1) | Potentiometer: RK09K 10k, wiper on P0 (analog read 0-1023). Power: IP5306_I2C (0x75) charges the 1S cell from USB-C and boosts it to 5 V (VCC, after the ON/OFF switch, so it still charges when off); KEY button = boost on/off. Firmware: write reg 0x00 bit 1 = 1 to keep the 5 V boost on at light load. | 0 | 0 | 0 | 0 | 72 x 90 |
 
-![boards](boards_overview_2026-12-22.png)
+![boards](boards_overview_2026-12-23.png)
 
 Each board folder: `v1/<board>.kicad_pro / .kicad_sch / .kicad_pcb`, `schematic.pdf`, `render_top.png`, ERC / DRC reports.
 The micro:bit footprint and 3D model are shared in `kicad_parts/`.
