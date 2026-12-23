@@ -58,6 +58,22 @@ Use a protected 1S cell (the TP4056 has no protection). Do not power the micro:b
 | [39_mbit_haptic](39_mbit_haptic/v1) | Haptic: coin vibration motor on an AO3400 from P00 (100k pull-down), 1N4148W flyback. | 0 | 0 | 0 | 0 | 72 x 75 |
 | [40_mbit_logger](40_mbit_logger/v1) | Logger: OpenLog serial microSD logger, RXI <- P0 (uart.init(9600, tx=pin0)). | 0 | 0 | 0 | 0 | 72 x 75 |
 | [41_mbit_wheels](41_mbit_wheels/v1) | Wheel encoders: left A/B P00/P01, right A/B P02/P03 (read the XL9535 often; for slow wheels). | 0 | 0 | 0 | 0 | 72 x 75 |
+| [42_mbit_cservo](42_mbit_cservo/v1) | Continuous servos: 2 x 360 deg servo headers on PCA9685 (0x40) channels 0-1 as wheel drives; servo power V+ from its own 5-6 V screw terminal, 470uF. | 0 | 0 | 0 | 0 | 72 x 92 |
+| [43_mbit_pantilt](43_mbit_pantilt/v1) | Pan tilt: pan servo on PCA9685 (0x40) channel 0, tilt on channel 1, servo power = VCC (battery), 470uF. | 0 | 0 | 0 | 0 | 72 x 79 |
+| [44_mbit_gripper](44_mbit_gripper/v1) | Gripper: servo on PCA9685 (0x40) channel 0; open / closed microswitches on JST-PH plugs, P00 / P01 (10k pull-ups, pressed = 0). | 0 | 0 | 0 | 0 | 72 x 90 |
+| [45_mbit_bumpers](45_mbit_bumpers/v1) | Bumpers: 4 bumper microswitches on JST-PH plugs at the corners, P00-P03 (10k pull-ups). XL9535 INT -> P0 (10k pull-up): a hit wakes the micro:bit without polling. | 0 | 0 | 0 | 0 | 72 x 73 |
+| [46_mbit_tofarray](46_mbit_tofarray/v1) | ToF array: 3 x VL53L0X (front / left / right), XSHUT on P00 / P01 / P02: wake them one by one and give each its own address (0x30, 0x31, 0x32). | 0 | 0 | 0 | 0 | 72 x 75 |
+| [47_mbit_cliff](47_mbit_cliff/v1) | Cliff sensors: 3 TCRT5000 IR modules looking down, digital outputs on P00 / P01 / P02 (set the threshold with the module trimmer). | 0 | 0 | 0 | 0 | 72 x 75 |
+| [48_mbit_thermal](48_mbit_thermal/v1) | Thermal camera: AMG8833 8x8 IR array on the I2C bus (0x69), INT on P00. | 0 | 0 | 0 | 0 | 72 x 75 |
+| [49_mbit_compass](49_mbit_compass/v1) | Compass: QMC5883L (GY-271) magnetometer on the I2C bus (0x0D), DRDY on P00. Mount it away from motors. | 0 | 0 | 0 | 0 | 72 x 75 |
+| [50_mbit_rain](50_mbit_rain/v1) | Rain + water level: rain board AO and water-level probe S on an ADS1115 ADC (0x48, A0 / A1); rain DO on P00. | 0 | 0 | 0 | 0 | 72 x 86 |
+| [51_mbit_air](51_mbit_air/v1) | Air quality: SGP30 (0x58) or ENS160 (0x53) module on the I2C bus (same 4-pin order VIN GND SCL SDA - check your module). | 0 | 0 | 0 | 0 | 72 x 75 |
+| [52_mbit_lidar](52_mbit_lidar/v1) | Lidar: VL53L1X long-range time-of-flight (up to 4 m, 0x29) on the I2C bus, XSHUT on P00, GPIO1 on P01. | 0 | 0 | 0 | 0 | 72 x 75 |
+| [53_mbit_buttons](53_mbit_buttons/v1) | Arcade buttons: 4 plugs (JST-XH) for 24 / 30 mm arcade buttons, P00-P03 (10k pull-ups, pressed = 0). | 0 | 0 | 0 | 0 | 72 x 78 |
+| [54_mbit_slider](54_mbit_slider/v1) | Slide potentiometer: Bourns PTA6043 (60 mm travel) 10k, wiper on P0 (analog read 0-1023). Board is 84 mm wide to fit it. | 0 | 0 | 0 | 0 | 84 x 86 |
+| [55_mbit_solar](55_mbit_solar/v1) | Solar: 6 V panel terminal -> INA219 (0x40, panel current + voltage) -> CN3791 MPPT charger module -> the 1S cell (in parallel with the USB-C TP4056: both stop at 4.2 V). | 0 | 0 | 0 | 0 | 72 x 88 |
+| [56_mbit_rtc](56_mbit_rtc/v1) | RTC: DS3231SN (0x68) on the I2C bus with a CR2032 backup cell, INT/SQW on P00 (10k pull-up) for alarms. Unused pins 5-12 to GND as the datasheet asks. | 0 | 0 | 0 | 0 | 72 x 105 |
+| [57_mbit_display](57_mbit_display/v1) | Display: 1.3in SH1106 128x64 I2C OLED (0x3C) as the main display. The debug OLED socket stays separate: set one of them to 0x3D. | 0 | 0 | 0 | 0 | 72 x 75 |
 
 ![boards](boards_overview_2026-12-22.png)
 
