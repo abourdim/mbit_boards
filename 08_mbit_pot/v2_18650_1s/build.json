@@ -1,0 +1,17 @@
+{
+ "erc": 0,
+ "drc": 0,
+ "unconnected": 0,
+ "parity": 0,
+ "kinds": {},
+ "w": 80.0,
+ "h": 90.67000199999998,
+ "ymb": 163.67000199999998,
+ "gap": 1.2,
+ "sch_same": true,
+ "routed": true,
+ "secs": 142,
+ "cap": 10800.0,
+ "passes": 20,
+ "via_fix": "via 0.1 mm away from top edge (edge clearance)"
+}

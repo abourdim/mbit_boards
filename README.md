@@ -93,3 +93,136 @@ Boards 58-64 are copies of 01 and 03-08 with the TP4056 replaced by an IP5306_I2
 
 Each board folder: `v1/<board>.kicad_pro / .kicad_sch / .kicad_pcb`, `schematic.pdf`, `render_top.png`, ERC / DRC reports.
 The micro:bit footprint and 3D model are shared in `kicad_parts/`.
+
+## 18650 versions (v2_18650_1s, v3_18650_2s)
+
+Every board 01-57 also has two battery-holder versions in its own folder (v1 is unchanged; 58-64 are the IP5306 copies of 01 and 03-08, so their
+18650 versions are the ones of 01 and 03-08). Board 80 mm wide (holder length), same features and XL9535 pins as v1.
+
+- **v2_18650_1s**: one 18650 holder on the bottom, under the micro:bit, length across the board, clear of the ring nuts. Two footprints on the same
+  place (MYOUNG BH-18650-A1BJ033 or A1AJ006), M3 hole at the holder centre, 4 rounded zip-tie slots beside the micro:bit. JST and screw terminal
+  battery inputs side by side at the top edge. IP5306_I2C (0x75): USB-C charge + 5 V boost -> ON/OFF switch -> VCC (5 V) -> AP2112K -> 3V3.
+  Firmware: write IP5306 reg 0x00 bit 1 = 1 to keep the boost on at light load.
+- **v3_18650_2s**: two 18650 holders in series on the bottom (one under the micro:bit, one below the rings), or a 2S pack on JST / screw terminal.
+  Charge outside the board (no charger IC). AO3401 reverse-polarity, ON/OFF switch on the TPS565208 EN, 5 V buck -> VCC -> AP2112K -> 3V3.
+- Battery level on both: divider + 100nF into an MCP3021A5 I2C ADC (0x4D, 10 bit, reference 3V3) so P0 stays free:
+  1S 100k/120k (Vbat = code x 3.3 / 1024 x 220 / 120), 2S 100k/33k after the switch (Vbat = code x 3.3 / 1024 x 133 / 33).
+- Top-side parts in function blocks with a silk frame and title. 55 solar has no 2S version (its CN3791 module charges one cell).
+
+| Board | Version | ERC | DRC | Unconnected | Parity | Size (mm) |
+|---|---|---|---|---|---|---|
+| [01_mbit_keys](01_mbit_keys/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 93 |
+| [01_mbit_keys](01_mbit_keys/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 107 |
+| [02_mbit_relay](02_mbit_relay/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 122 |
+| [02_mbit_relay](02_mbit_relay/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 136 |
+| [03_mbit_motor](03_mbit_motor/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 96 |
+| [03_mbit_motor](03_mbit_motor/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 111 |
+| [04_mbit_servo](04_mbit_servo/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 93 |
+| [04_mbit_servo](04_mbit_servo/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 108 |
+| [05_mbit_sonar](05_mbit_sonar/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 85 |
+| [05_mbit_sonar](05_mbit_sonar/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 108 |
+| [06_mbit_eyes](06_mbit_eyes/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 81 |
+| [06_mbit_eyes](06_mbit_eyes/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 96 |
+| [07_mbit_vlx](07_mbit_vlx/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 81 |
+| [07_mbit_vlx](07_mbit_vlx/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 96 |
+| [08_mbit_pot](08_mbit_pot/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 91 |
+| [08_mbit_pot](08_mbit_pot/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 105 |
+| [09_mbit_joystick](09_mbit_joystick/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 81 |
+| [09_mbit_joystick](09_mbit_joystick/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 104 |
+| [10_mbit_buzzer](10_mbit_buzzer/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 90 |
+| [10_mbit_buzzer](10_mbit_buzzer/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 105 |
+| [11_mbit_neopixel](11_mbit_neopixel/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 98 |
+| [11_mbit_neopixel](11_mbit_neopixel/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 112 |
+| [12_mbit_light](12_mbit_light/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 82 |
+| [12_mbit_light](12_mbit_light/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 105 |
+| [13_mbit_line](13_mbit_line/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 81 |
+| [13_mbit_line](13_mbit_line/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 96 |
+| [14_mbit_imu](14_mbit_imu/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 81 |
+| [14_mbit_imu](14_mbit_imu/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 96 |
+| [15_mbit_env](15_mbit_env/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 81 |
+| [15_mbit_env](15_mbit_env/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 96 |
+| [16_mbit_sound](16_mbit_sound/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 81 |
+| [16_mbit_sound](16_mbit_sound/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 96 |
+| [17_mbit_colour](17_mbit_colour/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 81 |
+| [17_mbit_colour](17_mbit_colour/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 96 |
+| [18_mbit_audio](18_mbit_audio/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 81 |
+| [18_mbit_audio](18_mbit_audio/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 96 |
+| [19_mbit_encoder](19_mbit_encoder/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 92 |
+| [19_mbit_encoder](19_mbit_encoder/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 106 |
+| [20_mbit_touch](20_mbit_touch/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 81 |
+| [20_mbit_touch](20_mbit_touch/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 104 |
+| [21_mbit_ir](21_mbit_ir/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 81 |
+| [21_mbit_ir](21_mbit_ir/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 96 |
+| [22_mbit_stepper](22_mbit_stepper/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 81 |
+| [22_mbit_stepper](22_mbit_stepper/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 104 |
+| [23_mbit_power](23_mbit_power/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 85 |
+| [23_mbit_power](23_mbit_power/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 99 |
+| [24_mbit_grove](24_mbit_grove/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 83 |
+| [24_mbit_grove](24_mbit_grove/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 105 |
+| [25_mbit_gps](25_mbit_gps/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 81 |
+| [25_mbit_gps](25_mbit_gps/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 96 |
+| [26_mbit_servo16](26_mbit_servo16/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 88 |
+| [26_mbit_servo16](26_mbit_servo16/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 103 |
+| [27_mbit_keypad](27_mbit_keypad/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 81 |
+| [27_mbit_keypad](27_mbit_keypad/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 104 |
+| [28_mbit_matrix](28_mbit_matrix/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 84 |
+| [28_mbit_matrix](28_mbit_matrix/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 99 |
+| [29_mbit_score](29_mbit_score/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 81 |
+| [29_mbit_score](29_mbit_score/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 96 |
+| [30_mbit_lcd](30_mbit_lcd/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 81 |
+| [30_mbit_lcd](30_mbit_lcd/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 96 |
+| [31_mbit_gesture](31_mbit_gesture/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 81 |
+| [31_mbit_gesture](31_mbit_gesture/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 96 |
+| [32_mbit_rfid](32_mbit_rfid/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 81 |
+| [32_mbit_rfid](32_mbit_rfid/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 96 |
+| [33_mbit_weight](33_mbit_weight/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 81 |
+| [33_mbit_weight](33_mbit_weight/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 96 |
+| [34_mbit_heart](34_mbit_heart/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 81 |
+| [34_mbit_heart](34_mbit_heart/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 96 |
+| [35_mbit_gas](35_mbit_gas/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 81 |
+| [35_mbit_gas](35_mbit_gas/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 96 |
+| [36_mbit_magnet](36_mbit_magnet/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 82 |
+| [36_mbit_magnet](36_mbit_magnet/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 97 |
+| [37_mbit_mosfet](37_mbit_mosfet/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 96 |
+| [37_mbit_mosfet](37_mbit_mosfet/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 111 |
+| [38_mbit_garden](38_mbit_garden/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 85 |
+| [38_mbit_garden](38_mbit_garden/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 107 |
+| [39_mbit_haptic](39_mbit_haptic/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 81 |
+| [39_mbit_haptic](39_mbit_haptic/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 96 |
+| [40_mbit_logger](40_mbit_logger/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 81 |
+| [40_mbit_logger](40_mbit_logger/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 96 |
+| [41_mbit_wheels](41_mbit_wheels/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 81 |
+| [41_mbit_wheels](41_mbit_wheels/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 96 |
+| [42_mbit_cservo](42_mbit_cservo/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 100 |
+| [42_mbit_cservo](42_mbit_cservo/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 115 |
+| [43_mbit_pantilt](43_mbit_pantilt/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 85 |
+| [43_mbit_pantilt](43_mbit_pantilt/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 108 |
+| [44_mbit_gripper](44_mbit_gripper/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 98 |
+| [44_mbit_gripper](44_mbit_gripper/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 113 |
+| [45_mbit_bumpers](45_mbit_bumpers/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 86 |
+| [45_mbit_bumpers](45_mbit_bumpers/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 109 |
+| [46_mbit_tofarray](46_mbit_tofarray/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 89 |
+| [46_mbit_tofarray](46_mbit_tofarray/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 104 |
+| [47_mbit_cliff](47_mbit_cliff/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 81 |
+| [47_mbit_cliff](47_mbit_cliff/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 104 |
+| [48_mbit_thermal](48_mbit_thermal/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 81 |
+| [48_mbit_thermal](48_mbit_thermal/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 96 |
+| [49_mbit_compass](49_mbit_compass/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 81 |
+| [49_mbit_compass](49_mbit_compass/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 96 |
+| [50_mbit_rain](50_mbit_rain/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 89 |
+| [50_mbit_rain](50_mbit_rain/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 104 |
+| [51_mbit_air](51_mbit_air/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 81 |
+| [51_mbit_air](51_mbit_air/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 96 |
+| [52_mbit_lidar](52_mbit_lidar/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 81 |
+| [52_mbit_lidar](52_mbit_lidar/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 96 |
+| [53_mbit_buttons](53_mbit_buttons/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 92 |
+| [53_mbit_buttons](53_mbit_buttons/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 107 |
+| [54_mbit_slider](54_mbit_slider/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 100 |
+| [54_mbit_slider](54_mbit_slider/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 114 |
+| [55_mbit_solar](55_mbit_solar/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 88 |
+| [56_mbit_rtc](56_mbit_rtc/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 98 |
+| [56_mbit_rtc](56_mbit_rtc/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 128 |
+| [57_mbit_display](57_mbit_display/v2_18650_1s) | v2_18650_1s | 0 | 0 | 0 | 0 | 80 x 81 |
+| [57_mbit_display](57_mbit_display/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 96 |
+
+![18650 versions](boards_overview_18650_2026-12-24.png)
