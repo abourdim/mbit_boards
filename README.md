@@ -226,3 +226,196 @@ Every board 01-57 also has two battery-holder versions in its own folder (v1 is 
 | [57_mbit_display](57_mbit_display/v3_18650_2s) | v3_18650_2s | 0 | 0 | 0 | 0 | 80 x 96 |
 
 ![18650 versions](boards_overview_18650_2026-12-24.png)
+
+## Compact versions (v4_compact, v5_compact_18650_1s, v6_compact_18650_2s)
+
+Same circuits as v1 / v2_18650_1s / v3_18650_2s, plus a battery level on every board, on smaller boards (price: aim at 100 x 100 mm or less):
+
+- Battery level, lowest cost, no MCP3021: when P0 is free, a divider and 100nF on P0 (1S, TP4056, IP5306: 100k/120k, Vbat = read x 3.3 / 1023 x 220 / 120; 2S: 100k/33k, x 133 / 33). When P0 is used by the board, a 74LVC1G3157 analog switch shares P0: XL9535 P15 low = feature, high = battery. Each board's note says which.
+
+- Parts grouped by function, every group in a silk frame with its title (also on the TP4056 version).
+- Each group is laid out in several widths; the packing with the lowest height is kept (two relays side by side, for example).
+- Small groups go in the free strips beside the micro:bit, and on 2S above the second cell, when that lowers the board.
+- TP4056 and 1S: board title and date on the back silk (saves the bottom silk band). Small horizontal pin labels.
+
+| Board | Version | ERC | DRC | Unconnected | Parity | Size (mm) | Was (mm) |
+|---|---|---|---|---|---|---|---|
+| [01_mbit_keys](01_mbit_keys/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 81 | 72 x 79 |
+| [01_mbit_keys](01_mbit_keys/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 75 | 80 x 93 |
+| [01_mbit_keys](01_mbit_keys/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 88 | 80 x 107 |
+| [02_mbit_relay](02_mbit_relay/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 80 x 95 | 72 x 105 |
+| [02_mbit_relay](02_mbit_relay/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 95 | 80 x 122 |
+| [02_mbit_relay](02_mbit_relay/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 103 | 80 x 136 |
+| [03_mbit_motor](03_mbit_motor/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 85 | 72 x 82 |
+| [03_mbit_motor](03_mbit_motor/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 82 | 80 x 96 |
+| [03_mbit_motor](03_mbit_motor/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 92 | 80 x 111 |
+| [04_mbit_servo](04_mbit_servo/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 77 | 72 x 79 |
+| [04_mbit_servo](04_mbit_servo/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 77 | 80 x 93 |
+| [04_mbit_servo](04_mbit_servo/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 88 | 80 x 108 |
+| [05_mbit_sonar](05_mbit_sonar/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 77 | 72 x 85 |
+| [05_mbit_sonar](05_mbit_sonar/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 77 | 80 x 85 |
+| [05_mbit_sonar](05_mbit_sonar/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 85 | 80 x 108 |
+| [06_mbit_eyes](06_mbit_eyes/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 71 | 72 x 75 |
+| [06_mbit_eyes](06_mbit_eyes/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 71 | 80 x 81 |
+| [06_mbit_eyes](06_mbit_eyes/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 77 | 80 x 96 |
+| [07_mbit_vlx](07_mbit_vlx/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 70 | 72 x 75 |
+| [07_mbit_vlx](07_mbit_vlx/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 69 | 80 x 81 |
+| [07_mbit_vlx](07_mbit_vlx/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 83 | 80 x 96 |
+| [08_mbit_pot](08_mbit_pot/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 77 | 72 x 85 |
+| [08_mbit_pot](08_mbit_pot/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 77 | 80 x 91 |
+| [08_mbit_pot](08_mbit_pot/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 95 | 80 x 105 |
+| [09_mbit_joystick](09_mbit_joystick/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 73 | 72 x 75 |
+| [09_mbit_joystick](09_mbit_joystick/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 73 | 80 x 81 |
+| [09_mbit_joystick](09_mbit_joystick/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 85 | 80 x 104 |
+| [10_mbit_buzzer](10_mbit_buzzer/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 76 | 72 x 84 |
+| [10_mbit_buzzer](10_mbit_buzzer/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 79 | 80 x 90 |
+| [10_mbit_buzzer](10_mbit_buzzer/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 88 | 80 x 105 |
+| [11_mbit_neopixel](11_mbit_neopixel/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 81 | 72 x 84 |
+| [11_mbit_neopixel](11_mbit_neopixel/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 81 | 80 x 98 |
+| [11_mbit_neopixel](11_mbit_neopixel/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 91 | 80 x 112 |
+| [12_mbit_light](12_mbit_light/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 74 | 72 x 76 |
+| [12_mbit_light](12_mbit_light/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 73 | 80 x 82 |
+| [12_mbit_light](12_mbit_light/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 85 | 80 x 105 |
+| [13_mbit_line](13_mbit_line/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 70 | 72 x 75 |
+| [13_mbit_line](13_mbit_line/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 69 | 80 x 81 |
+| [13_mbit_line](13_mbit_line/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 83 | 80 x 96 |
+| [14_mbit_imu](14_mbit_imu/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 71 | 72 x 75 |
+| [14_mbit_imu](14_mbit_imu/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 71 | 80 x 81 |
+| [14_mbit_imu](14_mbit_imu/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 83 | 80 x 96 |
+| [15_mbit_env](15_mbit_env/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 73 | 72 x 75 |
+| [15_mbit_env](15_mbit_env/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 73 | 80 x 81 |
+| [15_mbit_env](15_mbit_env/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 77 | 80 x 96 |
+| [16_mbit_sound](16_mbit_sound/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 71 | 72 x 75 |
+| [16_mbit_sound](16_mbit_sound/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 73 | 80 x 81 |
+| [16_mbit_sound](16_mbit_sound/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 77 | 80 x 96 |
+| [17_mbit_colour](17_mbit_colour/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 70 | 72 x 75 |
+| [17_mbit_colour](17_mbit_colour/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 69 | 80 x 81 |
+| [17_mbit_colour](17_mbit_colour/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 83 | 80 x 96 |
+| [18_mbit_audio](18_mbit_audio/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 71 | 72 x 75 |
+| [18_mbit_audio](18_mbit_audio/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 73 | 80 x 81 |
+| [18_mbit_audio](18_mbit_audio/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 85 | 80 x 96 |
+| [19_mbit_encoder](19_mbit_encoder/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 78 | 72 x 86 |
+| [19_mbit_encoder](19_mbit_encoder/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 78 | 80 x 92 |
+| [19_mbit_encoder](19_mbit_encoder/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 96 | 80 x 106 |
+| [20_mbit_touch](20_mbit_touch/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 73 | 72 x 75 |
+| [20_mbit_touch](20_mbit_touch/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 73 | 80 x 81 |
+| [20_mbit_touch](20_mbit_touch/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 77 | 80 x 104 |
+| [21_mbit_ir](21_mbit_ir/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 71 | 72 x 75 |
+| [21_mbit_ir](21_mbit_ir/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 73 | 80 x 81 |
+| [21_mbit_ir](21_mbit_ir/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 77 | 80 x 96 |
+| [22_mbit_stepper](22_mbit_stepper/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 73 | 72 x 75 |
+| [22_mbit_stepper](22_mbit_stepper/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 73 | 80 x 81 |
+| [22_mbit_stepper](22_mbit_stepper/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 77 | 80 x 104 |
+| [23_mbit_power](23_mbit_power/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 71 | 72 x 79 |
+| [23_mbit_power](23_mbit_power/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 71 | 80 x 85 |
+| [23_mbit_power](23_mbit_power/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 77 | 80 x 99 |
+| [24_mbit_grove](24_mbit_grove/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 77 | 72 x 77 |
+| [24_mbit_grove](24_mbit_grove/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 77 | 80 x 83 |
+| [24_mbit_grove](24_mbit_grove/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 85 | 80 x 105 |
+| [25_mbit_gps](25_mbit_gps/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 71 | 72 x 75 |
+| [25_mbit_gps](25_mbit_gps/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 73 | 80 x 81 |
+| [25_mbit_gps](25_mbit_gps/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 77 | 80 x 96 |
+| [26_mbit_servo16](26_mbit_servo16/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 74 | 72 x 82 |
+| [26_mbit_servo16](26_mbit_servo16/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 74 | 80 x 88 |
+| [26_mbit_servo16](26_mbit_servo16/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 85 | 80 x 103 |
+| [27_mbit_keypad](27_mbit_keypad/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 71 | 72 x 75 |
+| [27_mbit_keypad](27_mbit_keypad/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 71 | 80 x 81 |
+| [27_mbit_keypad](27_mbit_keypad/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 85 | 80 x 104 |
+| [28_mbit_matrix](28_mbit_matrix/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 73 | 72 x 78 |
+| [28_mbit_matrix](28_mbit_matrix/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 73 | 80 x 84 |
+| [28_mbit_matrix](28_mbit_matrix/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 85 | 80 x 99 |
+| [29_mbit_score](29_mbit_score/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 69 | 72 x 75 |
+| [29_mbit_score](29_mbit_score/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 69 | 80 x 81 |
+| [29_mbit_score](29_mbit_score/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 77 | 80 x 96 |
+| [30_mbit_lcd](30_mbit_lcd/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 69 | 72 x 75 |
+| [30_mbit_lcd](30_mbit_lcd/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 69 | 80 x 81 |
+| [30_mbit_lcd](30_mbit_lcd/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 77 | 80 x 96 |
+| [31_mbit_gesture](31_mbit_gesture/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 70 | 72 x 75 |
+| [31_mbit_gesture](31_mbit_gesture/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 69 | 80 x 81 |
+| [31_mbit_gesture](31_mbit_gesture/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 83 | 80 x 96 |
+| [32_mbit_rfid](32_mbit_rfid/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 70 | 72 x 75 |
+| [32_mbit_rfid](32_mbit_rfid/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 69 | 80 x 81 |
+| [32_mbit_rfid](32_mbit_rfid/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 83 | 80 x 96 |
+| [33_mbit_weight](33_mbit_weight/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 71 | 72 x 75 |
+| [33_mbit_weight](33_mbit_weight/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 73 | 80 x 81 |
+| [33_mbit_weight](33_mbit_weight/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 77 | 80 x 96 |
+| [34_mbit_heart](34_mbit_heart/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 70 | 72 x 75 |
+| [34_mbit_heart](34_mbit_heart/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 69 | 80 x 81 |
+| [34_mbit_heart](34_mbit_heart/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 83 | 80 x 96 |
+| [35_mbit_gas](35_mbit_gas/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 71 | 72 x 75 |
+| [35_mbit_gas](35_mbit_gas/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 73 | 80 x 81 |
+| [35_mbit_gas](35_mbit_gas/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 85 | 80 x 96 |
+| [36_mbit_magnet](36_mbit_magnet/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 71 | 72 x 76 |
+| [36_mbit_magnet](36_mbit_magnet/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 71 | 80 x 82 |
+| [36_mbit_magnet](36_mbit_magnet/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 77 | 80 x 97 |
+| [37_mbit_mosfet](37_mbit_mosfet/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 77 | 72 x 99 |
+| [37_mbit_mosfet](37_mbit_mosfet/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 75 | 80 x 96 |
+| [37_mbit_mosfet](37_mbit_mosfet/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 88 | 80 x 111 |
+| [38_mbit_garden](38_mbit_garden/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 75 | 72 x 84 |
+| [38_mbit_garden](38_mbit_garden/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 75 | 80 x 85 |
+| [38_mbit_garden](38_mbit_garden/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 85 | 80 x 107 |
+| [39_mbit_haptic](39_mbit_haptic/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 71 | 72 x 75 |
+| [39_mbit_haptic](39_mbit_haptic/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 71 | 80 x 81 |
+| [39_mbit_haptic](39_mbit_haptic/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 77 | 80 x 96 |
+| [40_mbit_logger](40_mbit_logger/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 71 | 72 x 75 |
+| [40_mbit_logger](40_mbit_logger/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 73 | 80 x 81 |
+| [40_mbit_logger](40_mbit_logger/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 85 | 80 x 96 |
+| [41_mbit_wheels](41_mbit_wheels/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 71 | 72 x 75 |
+| [41_mbit_wheels](41_mbit_wheels/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 71 | 80 x 81 |
+| [41_mbit_wheels](41_mbit_wheels/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 77 | 80 x 96 |
+| [42_mbit_cservo](42_mbit_cservo/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 83 | 72 x 92 |
+| [42_mbit_cservo](42_mbit_cservo/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 77 | 80 x 100 |
+| [42_mbit_cservo](42_mbit_cservo/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 88 | 80 x 115 |
+| [43_mbit_pantilt](43_mbit_pantilt/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 77 | 72 x 79 |
+| [43_mbit_pantilt](43_mbit_pantilt/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 73 | 80 x 85 |
+| [43_mbit_pantilt](43_mbit_pantilt/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 88 | 80 x 108 |
+| [44_mbit_gripper](44_mbit_gripper/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 82 | 72 x 90 |
+| [44_mbit_gripper](44_mbit_gripper/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 77 | 80 x 98 |
+| [44_mbit_gripper](44_mbit_gripper/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 88 | 80 x 113 |
+| [45_mbit_bumpers](45_mbit_bumpers/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 71 | 72 x 73 |
+| [45_mbit_bumpers](45_mbit_bumpers/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 76 | 80 x 86 |
+| [45_mbit_bumpers](45_mbit_bumpers/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 94 | 80 x 109 |
+| [46_mbit_tofarray](46_mbit_tofarray/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 77 | 72 x 75 |
+| [46_mbit_tofarray](46_mbit_tofarray/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 73 | 80 x 89 |
+| [46_mbit_tofarray](46_mbit_tofarray/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 85 | 80 x 104 |
+| [47_mbit_cliff](47_mbit_cliff/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 73 | 72 x 75 |
+| [47_mbit_cliff](47_mbit_cliff/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 73 | 80 x 81 |
+| [47_mbit_cliff](47_mbit_cliff/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 85 | 80 x 104 |
+| [48_mbit_thermal](48_mbit_thermal/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 70 | 72 x 75 |
+| [48_mbit_thermal](48_mbit_thermal/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 69 | 80 x 81 |
+| [48_mbit_thermal](48_mbit_thermal/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 83 | 80 x 96 |
+| [49_mbit_compass](49_mbit_compass/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 69 | 72 x 75 |
+| [49_mbit_compass](49_mbit_compass/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 69 | 80 x 81 |
+| [49_mbit_compass](49_mbit_compass/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 77 | 80 x 96 |
+| [50_mbit_rain](50_mbit_rain/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 77 | 72 x 86 |
+| [50_mbit_rain](50_mbit_rain/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 77 | 80 x 89 |
+| [50_mbit_rain](50_mbit_rain/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 85 | 80 x 104 |
+| [51_mbit_air](51_mbit_air/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 69 | 72 x 75 |
+| [51_mbit_air](51_mbit_air/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 69 | 80 x 81 |
+| [51_mbit_air](51_mbit_air/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 77 | 80 x 96 |
+| [52_mbit_lidar](52_mbit_lidar/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 70 | 72 x 75 |
+| [52_mbit_lidar](52_mbit_lidar/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 69 | 80 x 81 |
+| [52_mbit_lidar](52_mbit_lidar/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 83 | 80 x 96 |
+| [53_mbit_buttons](53_mbit_buttons/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 79 | 72 x 78 |
+| [53_mbit_buttons](53_mbit_buttons/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 74 | 80 x 92 |
+| [53_mbit_buttons](53_mbit_buttons/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 88 | 80 x 107 |
+| [54_mbit_slider](54_mbit_slider/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 84 x 85 | 84 x 86 |
+| [54_mbit_slider](54_mbit_slider/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 91 | 80 x 100 |
+| [54_mbit_slider](54_mbit_slider/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 96 | 80 x 114 |
+| [55_mbit_solar](55_mbit_solar/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 80 | 72 x 88 |
+| [55_mbit_solar](55_mbit_solar/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 74 | 80 x 88 |
+| [56_mbit_rtc](56_mbit_rtc/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 85 | 72 x 105 |
+| [56_mbit_rtc](56_mbit_rtc/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 85 | 80 x 98 |
+| [56_mbit_rtc](56_mbit_rtc/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 102 | 80 x 128 |
+| [57_mbit_display](57_mbit_display/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 69 | 72 x 75 |
+| [57_mbit_display](57_mbit_display/v5_compact_18650_1s) | v5_compact_18650_1s | 0 | 0 | 0 | 0 | 80 x 69 | 80 x 81 |
+| [57_mbit_display](57_mbit_display/v6_compact_18650_2s) | v6_compact_18650_2s | 0 | 0 | 0 | 0 | 80 x 77 | 80 x 96 |
+| [58_mbit_keys_i2c](58_mbit_keys_i2c/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 82 | 72 x 84 |
+| [59_mbit_motor_i2c](59_mbit_motor_i2c/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 85 | 72 x 88 |
+| [60_mbit_servo_i2c](60_mbit_servo_i2c/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 82 | 72 x 85 |
+| [61_mbit_sonar_i2c](61_mbit_sonar_i2c/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 79 | 72 x 90 |
+| [62_mbit_eyes_i2c](62_mbit_eyes_i2c/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 73 | 72 x 81 |
+| [63_mbit_vlx_i2c](63_mbit_vlx_i2c/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 73 | 72 x 81 |
+| [64_mbit_pot_i2c](64_mbit_pot_i2c/v4_compact) | v4_compact | 0 | 0 | 0 | 0 | 72 x 77 | 72 x 90 |
+
+![compact versions](boards_overview_compact_2026-12-25.png)

@@ -1,0 +1,16 @@
+{
+ "erc": 0,
+ "drc": 0,
+ "unconnected": 0,
+ "parity": 0,
+ "kinds": {},
+ "w": 80.0,
+ "h": 78.82,
+ "ymb": 156.42,
+ "gap": 1.2,
+ "sch_same": true,
+ "routed": true,
+ "secs": 96,
+ "cap": 5400.0,
+ "passes": 12
+}
